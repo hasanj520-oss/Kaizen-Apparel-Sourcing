@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Neutrals */
+  --color-background: #ffffff;
+  --color-foreground: #10192c;
+  --color-surface: #f6f7f9;
+  --color-surface-foreground: #10192c;
+  --color-border: #e4e7ec;
+  --color-muted: #64708a;
+
+  /* Brand */
+  --color-navy: #0b1424;
+  --color-navy-foreground: #eef2f8;
+  --color-primary: #1d5bbf;
+  --color-primary-foreground: #ffffff;
+  --color-primary-dark: #16407f;
+  --color-accent: #c6a15b;
+  --color-accent-foreground: #0b1424;
+
+  /* Semantic aliases used by shadcn-style utilities */
+  --color-card: #ffffff;
+  --color-card-foreground: #10192c;
+  --color-ring: #1d5bbf;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 0.625rem;
+
+  --shadow-soft: 0 1px 2px rgba(16, 25, 44, 0.04), 0 8px 24px rgba(16, 25, 44, 0.06);
+  --shadow-lift: 0 12px 40px rgba(16, 25, 44, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Utility helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.container-px {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .container-px {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Entrance animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+.reveal.in-view {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.in-view {
+    animation: none;
+    opacity: 1;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
